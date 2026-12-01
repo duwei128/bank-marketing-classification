@@ -8,7 +8,7 @@ This project uses traditional machine learning to predict whether a bank custome
 
 Dataset: UCI Bank Marketing dataset
 
-The dataset will be added after the project setup is complete.
+The dataset file used in this project is stored at data/raw/bank-full.csv.
 
 ## Planned Workflow
 
@@ -29,3 +29,11 @@ The dataset will be added after the project setup is complete.
 ## Project Status
 
 Project setup in progress.
+
+## Dataset Attribution
+
+Moro, S., Rita, P., & Cortez, P. (2014). Bank Marketing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306
+
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+File used in this project: bank-full.csv
