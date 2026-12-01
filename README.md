@@ -17,7 +17,7 @@ This project assumes the prediction is made before a marketing call. The `durati
 
 ## Project Notebook
 
-See [01_data_overview.ipynb](notebooks/01_data_overview.ipynb) for data inspection, exploratory analysis, preprocessing, model comparison, and evaluation.
+See [01_data_overview.ipynb](notebooks/01_data_overview.ipynb) for data inspection, exploratory analysis, preprocessing, model comparison, threshold analysis, and evaluation.
 
 ## Workflow
 
@@ -26,7 +26,9 @@ See [01_data_overview.ipynb](notebooks/01_data_overview.ipynb) for data inspecti
 - Preprocess numeric and categorical features in a scikit-learn pipeline
 - Compare a majority-class baseline, logistic regression, and random forest
 - Use 5-fold stratified cross-validation on the training set
-- Evaluate the selected model once on the held-out test set
+- Analyze threshold trade-offs using out-of-fold training predictions
+- Evaluate the selected model on the held-out test set
+- Inspect feature importance with permutation importance
 
 ## Cross-Validation Results
 
@@ -40,7 +42,7 @@ Results below are mean scores from 5-fold stratified cross-validation on the tra
 
 ## Final Test Results
 
-The random forest was evaluated on the held-out test set using the default classification threshold of 0.5.
+The random forest was evaluated on the held-out test set using a classification threshold of 0.5.
 
 | Metric | Score |
 |---|---:|
@@ -51,9 +53,21 @@ The random forest was evaluated on the held-out test set using the default class
 
 The confusion matrix contained 7,259 true negatives, 726 false positives, 492 false negatives, and 566 true positives.
 
-## Interpretation
+The test accuracy is below the 0.883 majority-class baseline, but the random forest identifies some customers who subscribe. Logistic regression had higher cross-validation recall, while the random forest had higher cross-validation precision, F1, and PR-AUC.
 
-The random forest achieved higher cross-validation F1 and PR-AUC than logistic regression, while logistic regression had higher recall. The random forest's test accuracy was 0.865, below the 0.883 majority-class accuracy baseline, but it identified some customers who subscribed. Whether this trade-off is useful depends on the cost of missed subscribers versus unnecessary calls.
+## Feature Importance
+
+Permutation importance on the test data ranked `month`, `poutcome`, and `contact` as the features with the largest effect on PR-AUC when shuffled. These values describe how this fitted model relies on the features; they do not show that the features cause subscription outcomes.
+
+## Threshold Analysis
+
+Thresholds were compared using out-of-fold predictions from 5-fold cross-validation on the training set. The test set was not used to select a threshold.
+
+Among the five candidate thresholds evaluated, 0.5 had the highest F1 score (0.471), with precision of 0.434, recall of 0.515, and 13.9% of customers classified as potential subscribers.
+
+At a threshold of 0.3, recall rose to 0.727 while precision fell to 0.253; 33.7% of customers were classified as potential subscribers. At 0.6, precision rose to 0.499 while recall fell to 0.418; 9.8% were classified as potential subscribers.
+
+The practical threshold depends on call capacity and the relative cost of missed subscribers versus unnecessary calls.
 
 ## Tools
 
@@ -70,12 +84,12 @@ The random forest achieved higher cross-validation F1 and PR-AUC than logistic r
 
 - The dataset represents marketing campaigns from one Portuguese banking institution.
 - Some categorical values are recorded as `unknown`.
-- The useful classification threshold depends on the marketing team's call capacity and error costs.
-- Further work could include threshold analysis, model calibration, and testing on newer data.
+- The useful decision threshold depends on business costs and call capacity.
+- Further work could include probability calibration, validation on newer data, and deployment.
 
 ## Project Status
 
-Initial data analysis, model comparison, and held-out test evaluation are complete.
+Initial data analysis, model comparison, threshold analysis, feature-importance analysis, and held-out test evaluation are complete.
 
 ## Dataset Attribution
 
